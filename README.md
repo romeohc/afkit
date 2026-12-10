@@ -54,7 +54,7 @@ Then pick a skill for each task.
 | `/hard` | Implements the change, tests it on the running app, and proves it with screenshots and a short video. |
 | `/fast` | Implements the change with no verification, then opens the ports so you can test it yourself. |
 | `/debug` | Reproduces the bug, proves the cause with runtime evidence, and ships the smallest fix. |
-| `/clean` | Read-only. Finds the biggest things to delete or simplify without changing the result. |
+| `/clean` | Read-only. Finds the biggest things to delete, simplify, or better organize without changing the result. |
 | `/setup` | Installs the app's workflow pieces: `radar`, path-based deploys and the post-merge automation. |
 | `radar` | Written by `/setup` for each app. After a merge, checks deploys, CI, logs and the live URL. Replies `✅` when all is green, fixes a clear failure, and uses `/debug` when the cause is unknown. |
 
