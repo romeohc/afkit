@@ -6,7 +6,7 @@ afkit is a Cursor plugin for the product chain: from a clear coding request to v
 
 AI coding agents are fast, but you can't trust them: they say "done" without checking, and you end up reviewing everything.
 
-The chain closes that. The agent thinks before it codes, tests the change on the running app, and shows the proof. You review and merge. Only what changed deploys. Then radar checks production and fixes what breaks.
+The chain closes that. The agent thinks before it codes, tests the change on the running app, and shows the proof. Guard keeps a fast CI net and ships only what changed, so you merge when the run is green and the change is what you wanted. Radar checks what is running after the merge and fixes what breaks. Each skill stands alone.
 
 ```mermaid
 flowchart TB
@@ -17,10 +17,11 @@ flowchart TB
     end
     subgraph SHIP ["2 · Ship and watch"]
         direction LR
-        M["Review and merge<br/>into main"] --> D["Deploy<br/>only what changed"]
-        D --> R["radar<br/>deploys · CI · logs · live URL"]
+        G["/guard<br/>CI · path deploys"] --> M["Merge when CI is green"]
+        M --> D["Only what changed ships"]
+        D --> R["/radar<br/>deploys · CI · logs · live service"]
         R -->|"all green"| OK["✅ Done"]
-        R -->|"failure"| F["/debug<br/>fix and redeploy"]
+        R -->|"failure"| F["fix what broke"]
         F --> D
     end
     BUILD --> SHIP
@@ -36,13 +37,12 @@ Every skill follows the same rules: **keep it simple, question everything, delet
 
 ## Quickstart
 
-On your app, run `/setup`. It reads the repo and writes:
+On your app, run `/guard` and `/radar`. Each stands alone.
 
-1. **`radar`**, a skill made for this app (`.cursor/skills/radar/SKILL.md`). For each deployed service, it holds the commands that read the live commit, the deploy state, the logs and the public address.
-2. **Path-based deploys**, so a service ships only when `main` changes and its own files changed.
-3. **A Cursor automation**, `Radar - <app name>`, that runs `radar` after every merge to `main`.
+1. **`/guard`** writes the CI net, and the path filters so a service ships only when `main` changes its files. The run stays under 10 minutes. If CI is already that net, it says so and does not touch it.
+2. **`/radar`** checks what is running after each merge. The first run discovers each service, writes the commands to `.afkit/radar.md`, and creates the automation `Radar - <app name>`. Later runs launch those commands.
 
-If `/setup` cannot finish, it names the one thing you have to do. Run it again whenever the app changes.
+A service is anything that runs somewhere: a site, an API, a bot or a worker on a VPS, a published mobile app. Nothing runs anywhere: there is no radar and no deploy.
 
 Then pick a skill for each task.
 
@@ -55,8 +55,8 @@ Then pick a skill for each task.
 | `/fast` | Implements the change with no verification, then opens the ports so you can test it yourself. |
 | `/debug` | Reproduces the bug, proves the cause with runtime evidence, and ships the smallest fix. |
 | `/clean` | Read-only. Finds the biggest things to delete, simplify, or better organize without changing the result. |
-| `/setup` | Installs the app's workflow pieces: `radar`, path-based deploys and the post-merge automation. |
-| `radar` | Written by `/setup` for each app. After a merge, checks deploys, CI, logs and the live URL. Replies `✅` when all is green, fixes a clear failure, and uses `/debug` when the cause is unknown. |
+| `/guard` | Writes or tightens the CI net, and ships a service only when its files change. Critical paths, committed secrets, and known-vulnerable dependencies stay. The run stays under 10 minutes. A good CI is left untouched. |
+| `/radar` | The same skill on every app. The first run writes `.afkit/radar.md` and the post-merge automation. After that it runs those commands. A command that no longer works is rewritten, then the check continues. Replies `✅` when all is green. Nothing runs anywhere: no radar. |
 
 ## Credits
 
