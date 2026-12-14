@@ -43,7 +43,7 @@ Read-only. Launch them after a large session or several merged pull requests, to
 
 | Skill | What it does |
 | --- | --- |
-| `/clean` | Finds the biggest things to delete, simplify, or better organize without changing the result. |
+| `/clean` | Questions the whole codebase and lists the changes to delete, merge, simplify, or reorganize, as ordered PRs. |
 | `/guard` | Reads the project, its evolution, the existing CI, and recent pull requests, then recommends the few most important changes so the CI stays the simplest, cleanest, and strongest net that still finishes in 10 minutes. Critical paths, committed secrets, and known-vulnerable dependencies stay covered. |
 
 ## Credits
