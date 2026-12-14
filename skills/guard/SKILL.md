@@ -1,6 +1,6 @@
 ---
 name: guard
-description: Read-only. Recommend the few changes that keep CI simplest, cleanest, and strongest under 10 minutes.
+description: Read-only. Question the CI from scratch, map every critical path and mistake, and list the changes as ordered PRs.
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,13 @@ disable-model-invocation: true
 
 Stay read-only. Do not install or edit anything. Read the repo. Discover the stack from it. Do not assume a language or a tool.
 
-Read the project, how it has evolved, the CI that already runs, and its recent pull requests. Recommend the few most important changes so the CI stays the simplest, the cleanest, and the strongest net that still finishes in 10 minutes. It runs on every pull request. A later fast or hard applies them.
+Goal: a net so strong that a green run means merge with eyes closed, and so fast that nobody waits. It runs on every pull request and finishes in 10 minutes.
+
+1. Question first: if you built this net today from scratch for this product, what would it check? Compare it to the CI that runs. The gap is the main finding.
+2. Map every critical path and every kind of mistake an agent could make here, and check that each one is really caught.
+3. Then judge every change by the rules below.
+
+Go deep everywhere, but report only what matters now. Return the changes as a short ordered list of PRs, one clear result each, in the order to merge them. A later fast or hard applies them.
 
 Judge every recommendation by these rules:
 
