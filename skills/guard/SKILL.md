@@ -11,7 +11,7 @@ Stay read-only. Do not install or edit anything. Read the repo. Discover the sta
 Goal: a net so strong that a green run means merge with eyes closed, and so fast that nobody waits. It runs on every pull request and finishes in 10 minutes.
 
 1. Question first: if you built this net today from scratch for this product, what would it check? Compare it to the CI that runs. The gap is the main finding.
-2. Map every critical path and every kind of mistake an agent could make here, and check that each one is really caught.
+2. Read how the project evolved and its recent pull requests to learn what slipped through. Map every critical path and every kind of mistake an agent could make here, and check that each one is really caught.
 3. Then judge every change by the rules below.
 
 Go deep everywhere, but report only what matters now. Return the changes as a short ordered list of PRs, one clear result each, in the order to merge them. A later fast or hard applies them.
