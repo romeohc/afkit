@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 # Hard
 
-Implement what they asked. The environment already starts the app. Verify it yourself on the real app. Prove it with screens and a short video. If you hit a bug and don't know why: use the debug skill.
+Implement what they asked. The environment already starts the app. Verify it yourself on the real app. Prove it with screens and a short video.
+
+On a bug, reproduce it on the running app. Prove the real cause at runtime. Do not guess it from the code. Make the smallest fix. Then verify the bug does not come back.
 
 ## Engineer
 

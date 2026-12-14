@@ -17,7 +17,7 @@ flowchart LR
     M --> OK["Production holds"]
 ```
 
-Every skill follows the same rules: **keep it simple, question everything, delete what's useless, prove it works.**
+Every skill is launched by hand, and follows the same rules: **keep it simple, question everything, delete what's useless, prove it works.**
 
 ## Install
 
@@ -25,22 +25,26 @@ Every skill follows the same rules: **keep it simple, question everything, delet
 
 ## Quickstart
 
-On your app, run `/guard` by hand, the way you run `/clean`. It stands alone.
-
-**`/guard`** reads the project, how it has evolved, and recent pull requests, then writes the strongest CI net that still finishes in 10 minutes. The net runs on every pull request. Run it again when the project changes. If CI is already that net, it says so and does not touch it.
-
-Then pick a skill for each task.
+Pick a launch skill for the task. After a large session, or once several pull requests have merged, run `/clean` and `/guard`. Both are read-only. They keep the codebase and the CI healthy. Apply what they recommend with `/fast` or `/hard`.
 
 ## Skills
+
+### Launch
 
 | Skill | What it does |
 | --- | --- |
 | `/think` | Read-only. Answers a product, growth or code question as a founder and an engineer. Also checks whether a bug is real. |
 | `/fast` | Implements the change with no verification, then opens the ports so you can test it yourself. |
-| `/hard` | Implements the change and tests everything in real conditions in the agent's environment. Proves it with screenshots and a short video. |
-| `/debug` | Reproduces the bug, proves the cause with runtime evidence, and ships the smallest fix. |
-| `/clean` | Read-only. Finds the biggest things to delete, simplify, or better organize without changing the result. Run it by hand. |
-| `/guard` | Run by hand. Reads the project, its evolution, and recent pull requests, then builds or tightens the CI net on every pull request. Critical paths, committed secrets, and known-vulnerable dependencies stay. The strongest net that still finishes in 10 minutes. A good CI is left untouched. |
+| `/hard` | Implements the change and tests everything in real conditions in the agent's environment. On a bug, reproduces it on the running app, proves the cause at runtime, and makes the smallest fix. Proves the result with screenshots and a short video. |
+
+### Maintenance
+
+Read-only. Launch them after a large session or several merged pull requests, to keep the codebase and the CI healthy.
+
+| Skill | What it does |
+| --- | --- |
+| `/clean` | Finds the biggest things to delete, simplify, or better organize without changing the result. |
+| `/guard` | Reads the project, its evolution, the existing CI, and recent pull requests, then recommends the few most important changes so the CI stays the simplest, cleanest, and strongest net that still finishes in 10 minutes. Critical paths, committed secrets, and known-vulnerable dependencies stay covered. |
 
 ## Credits
 

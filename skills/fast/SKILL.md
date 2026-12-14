@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Fast
 
-Implement what they asked. Do not verify. Finish by opening the ports they need to test. If you hit a bug and don't know why: use the debug skill.
+Implement what they asked. Do not verify. Finish by opening the ports they need to test.
 
 ## Engineer
 
