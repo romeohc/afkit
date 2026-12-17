@@ -25,7 +25,7 @@ Every skill is launched by hand, and follows the same rules: **keep it simple, q
 
 ## Quickstart
 
-Pick a launch skill for the task. After a large session, or once several pull requests have merged, run `/clean` and `/guard`. Both are read-only. They keep the codebase and the CI healthy. Apply what they recommend with `/fast` or `/hard`.
+Pick a launch skill for the task. After a large session, or once several pull requests have merged, run `/clean`, `/guard`, and `/security`. They are read-only. They keep the codebase and the CI healthy. Apply what they recommend with `/fast` or `/hard`.
 
 ## Skills
 
@@ -45,6 +45,7 @@ Read-only. Launch them after a large session or several merged pull requests, to
 | --- | --- |
 | `/clean` | Questions the whole codebase and lists the changes to delete, merge, simplify, or reorganize, as ordered PRs. |
 | `/guard` | Questions the CI from scratch, maps every critical path and mistake, and lists the changes as ordered PRs. |
+| `/security` | Thinks like an attacker, finds every critical hole in the codebase, and lists the fixes as ordered PRs. |
 
 ## Credits
 
